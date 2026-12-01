@@ -1,7 +1,8 @@
 [gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://src/Core/Nodes/Screens/Shops/NMerchantCharacter.cs" id="1"]
-[ext_resource type="Texture2D" path="res://STS2-Charlotte/images/characters/charlotte_merchant.png" id="2"]
+[ext_resource type="PackedScene" path="res://STS2-Charlotte/scenes/characters/merchant_portrait.tscn" id="2"]
+
 
 [node name="CharlotteMerchant" type="Node2D"]
 script = ExtResource("1")
@@ -10,4 +11,5 @@ script = ExtResource("1")
 unique_name_in_owner = true
 position = Vector2(0, -140)
 scale = Vector2(0.263, 0.263)
-texture = ExtResource("2")
+
+[node name="Portrait" parent="Visuals" instance=ExtResource("2")]

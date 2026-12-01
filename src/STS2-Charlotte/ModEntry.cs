@@ -30,9 +30,7 @@ public static class ModEntry
         keywords.RegisterCardKeywordOwnedByLocNamespace("FOCUS");    // → 聚焦
         keywords.RegisterCardKeywordOwnedByLocNamespace("NEWS");     // → 新闻
 
-        // 角色资产档案(B10 正式管线,无 Spine 路线,场景与图全部自备,与 Navia 同构):
-        // 战斗形象/商店/休息点/选人背景为自建场景(单 Sprite2D + 原版节点契约脚本);
-        // 立绘母版 1024×1536(倒下为横图);选人半身图由站立立绘人工校准裁剪(characters.sh)。
+        // 战斗与房间场景分别承载夏洛蒂骨骼和局部网格动画。
         string charlotteEntry = ModContentRegistry.GetCompoundId(ModId, "character", nameof(Content.Characters.Charlotte)).ToLowerInvariant();
         ModContentRegistry.For(ModId).RegisterCharacterAssetReplacement(charlotteEntry, new CharacterAssetProfile(
             new CharacterSceneAssetSet(

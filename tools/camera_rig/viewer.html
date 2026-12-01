@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>夏洛蒂 · 动画验收</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui,sans-serif;background:#1d1c20;color:#f4f0e9}body{max-width:970px;margin:32px auto;padding:0 18px}h1{font-size:1.7rem;margin-bottom:1rem}
+main{display:flex;gap:24px;flex-wrap:wrap;align-items:start}canvas{background:#4c4c4c;width:min(440px,100%);height:auto;border-radius:4px}
+[hidden]{display:none}section{flex:1;min-width:245px}label,fieldset{display:block;margin:8px 0 16px}fieldset{border:0;padding:0}legend{margin-bottom:6px}button,select{font:inherit;border:1px solid #716773;background:#302d33;color:inherit;padding:5px 11px;border-radius:4px;margin:2px}
+button{cursor:pointer}button[aria-pressed=true]{border-color:#e4afbd;background:#693747}input{width:min(330px,95%)}a{color:#a6daf7;margin-right:1em}output{font-variant-numeric:tabular-nums}p{line-height:1.6}
+</style><h1>夏洛蒂 · 动画验收</h1><main><canvas width="440" height="420" aria-label="所选动作预览"></canvas><section><fieldset><legend>战斗与房间</legend><div id="actions"></div></fieldset>
+<label id="variantRow" hidden>动作版本 <select id="variant"><option value="smooth">虚影版</option><option value="steps">原定格版</option></select></label>
+<button id="play">暂停</button><button id="peak">关键姿态</button><select id="speed" aria-label="播放速度"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一速</option></select>
+<label id="cadenceRow" hidden><input style="width:auto" type="checkbox" id="keepFrames" checked> 保留每一帧（卡顿时放慢）</label>
+<label>逐帧 <output id="pos"></output><br><input id="scrub" type="range" min="0" value="0"></label>
+<a id="reference">查看原画</a><p id="status" role="status"></p><h2>实机画面</h2><select id="branch" aria-label="游戏分支"><option value="beta">Beta</option><option value="stable">稳定版</option></select>
+<p id="captures"></p><a id="candidate" download>下载此分支试玩包</a></section></main><script>
+const clips=/*CLIP_DATA*/{}, byId=id=>document.getElementById(id), ctx=document.querySelector('canvas').getContext('2d');
+const controls=byId('actions'), play=byId('play'), slider=byId('scrub');
+let active='', sheet=null, time=0, playing=true, ended=false, previous=0;
+let lastDrawn=-1, skipped=0;
+function draw(){
+  if(!sheet)return;
+  const i=Math.floor(time), count=clips[active].count;
+  if(i===lastDrawn)return;
+  ctx.drawImage(sheet,(i%8)*440,Math.floor(i/8)*420,440,420,0,0,440,420);
+  lastDrawn=i;
+  slider.value=i;byId('pos').value=(i+1)+' / '+count;
+}
+function select(key){
+  if(ended){playing=true;play.textContent='暂停';}ended=false;active=key;sheet=null;time=0;skipped=0;ctx.clearRect(0,0,440,420);byId('status').textContent='加载中…';
+  slider.max=clips[key].count-1;byId("reference").href="references/"+clips[key].ref+".webp";
+  for(const button of controls.children)button.setAttribute('aria-pressed',String(button.dataset.key===key));
+  byId('variantRow').hidden=!clips[key].steps;byId('cadenceRow').hidden=!clips[key].steps;
+  loadSheet();
+}
+let requestId=0;
+async function loadSheet(){
+  const key=active, id=++requestId, c=clips[key];
+  const steps=c.steps&&byId('variant').value==='steps';
+  sheet=null;lastDrawn=-1;
+  const img=new Image();
+  img.src='clips/'+key+(steps?'_steps':'')+'.webp?v='+(steps?c.steps:c.rev);
+  try{
+    await img.decode();
+    if(id!==requestId)return;
+    sheet=img;previous=0;
+    byId('status').textContent='';draw();
+  }catch{
+    if(id===requestId)byId('status').textContent='动作加载失败，请刷新重试。';
+  }
+}
+byId('variant').onchange=loadSheet;
+for(const [key,c] of Object.entries(clips)){const b=document.createElement('button');b.dataset.key=key;b.textContent=c.label;b.onclick=()=>select(key);controls.append(b);}
+function loop(now){
+  if(playing&&sheet&&previous){
+    const advance=Math.min(now-previous,150)*clips[active].fps/1000*Number(byId('speed').value);
+    const keepFrames=clips[active].steps && byId('keepFrames').checked;
+    const before=Math.floor(time);
+    time+=keepFrames?Math.min(1,advance):advance;
+    const count=clips[active].count;
+    if(clips[active].steps)skipped+=Math.max(0,Math.min(count-1,Math.floor(time))-before-1);
+    if(clips[active].steps&&time>=count){
+      time=count-1;playing=false;ended=true;play.textContent='重播';
+      byId('status').textContent='本段自动播放跳过 '+skipped+' 帧';
+    }else{time%=count;}
+  }
+  previous=now;draw();requestAnimationFrame(loop);
+}
+document.addEventListener('visibilitychange',()=>{previous=0;});
+play.onclick=()=>{if(ended){time=0;ended=false;skipped=0;byId('status').textContent='';}playing=!playing;play.textContent=playing?'暂停':'播放';};
+const peaks={idle:17,shot:4,burst:17,cast:9,power:10,hurt:2,low_health_loop:15,relaxed_loop:22,die:20,revive:25,merchant:53,rest_site:62};
+byId('peak').onclick=()=>{slider.value=peaks[active];slider.oninput();};
+slider.oninput=()=>{skipped=0;byId('status').textContent='';ended=false;playing=false;play.textContent='播放';time=Number(slider.value);draw();};
+function captures(){const v=byId('branch').value==='beta'?'0.114.0':'0.111.1';byId('candidate').href='packages/STS2-Charlotte-animation-rc-game-'+v+'.zip';const links=byId('captures');links.replaceChildren();for(const [key,label] of Object.entries({"gameplay.webp":"出牌回放","battle.png":"战斗","merchant.png":"商店","rest_site.png":"火堆"})){const a=document.createElement('a');a.href='screens-'+byId('branch').value+'/'+key;a.textContent=label;links.append(a);}if(byId('branch').value==='beta'){const a=document.createElement('a');a.href='screens-beta/recovery.webp';a.textContent='倒下与复活回放';links.append(a);}}
+byId('branch').onchange=captures;captures();const requested=location.hash.slice(1);select(Object.hasOwn(clips,requested)?requested:'shot');requestAnimationFrame(loop);
+</script></html>

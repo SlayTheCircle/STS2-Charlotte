@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://STS2-Charlotte/images/characters/charlotte_rest_site.png" id="2"]
+[ext_resource type="Script" path="res://STS2-Charlotte/scenes/characters/room_portrait.gd" id="room_motion"]
+
+[node name="Portrait" type="Polygon2D"]
+texture = ExtResource("2")
+script = ExtResource("room_motion")
+at_camp = true

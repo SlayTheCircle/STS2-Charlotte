@@ -4,6 +4,23 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-02
+
+### 角色动画 / Character animations
+
+- 夏洛蒂会举起留影机抓拍。连续攻击时，她会从当前手位接着拍摄。「摄影技巧」让首次攻击重复打出时，可以看到她连拍两次。
+- Charlotte raises her camera to take a shot. Consecutive attacks continue from her current pose, so you can see her shoot twice when Photography Skill repeats an attack.
+- 技能、能力与受击各有专属动作。生命降至四分之一时，她会改变待机姿势。倒下与复活采用定格画与短暂的单层虚影。
+- Skills, powers and hits have distinct animations. Charlotte changes her stance at or below 25% HP. Her fall and recovery use held drawings with a brief afterimage.
+- 商店里她会托腮思考，火堆旁则会坐着检查相机。
+- At the shop she rests her chin on her hand. At a rest site she sits down to check her camera.
+
+### 工坊摘要 / Workshop summary
+
+夏洛蒂现在会举机抓拍、连续追拍，并在低血量、倒下和复活时切换姿势。商店和火堆也加入了专属循环动作。
+
+Charlotte now raises her camera for attacks, takes consecutive shots, and changes pose at low HP, on defeat and on revival. She also has new idle animations at shops and rest sites.
+
 ## [0.2.1] - 2026-11-30
 
 ### 兼容 / Compatibility

@@ -1,0 +1,152 @@
+[gd_scene load_steps=22 format=3]
+[ext_resource type="Texture2D" path="res://STS2-Charlotte/images/characters/camera/body.png" id="body"]
+[ext_resource type="Texture2D" path="res://STS2-Charlotte/images/characters/camera/cape.png" id="cape"]
+[ext_resource type="Texture2D" path="res://STS2-Charlotte/images/characters/camera/far_upper.png" id="far_upper"]
+[ext_resource type="Texture2D" path="res://STS2-Charlotte/images/characters/camera/far_forearm.png" id="far_forearm"]
+[ext_resource type="Texture2D" path="res://STS2-Charlotte/images/characters/camera/upper.png" id="upper"]
+[ext_resource type="Texture2D" path="res://STS2-Charlotte/images/characters/camera/forearm.png" id="forearm"]
+[ext_resource type="Texture2D" path="res://STS2-Charlotte/images/characters/camera/grip.png" id="grip"]
+[ext_resource type="Texture2D" path="res://STS2-Charlotte/images/characters/camera/recovery.png" id="recovery"]
+[ext_resource type="Script" path="res://STS2-Charlotte/scenes/characters/recovery_motion.gd" id="recovery_motion"]
+[ext_resource type="Script" path="res://STS2-Charlotte/scenes/characters/camera_motion.gd" id="motion"]
+[ext_resource type="Script" path="res://STS2-Charlotte/scenes/characters/body_posture.gd" id="posture"]
+[sub_resource type="Animation" id="idle"]
+resource_name = "idle"
+length = 2.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:clip_time")
+tracks/0/keys = {"times": PackedFloat32Array(0, 2.8), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [0.0, 2.8]}
+[sub_resource type="Animation" id="shot"]
+resource_name = "shot"
+length = 0.64
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:clip_time")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.64), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [0.0, 0.64]}
+[sub_resource type="Animation" id="cast"]
+resource_name = "cast"
+length = 0.78
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:clip_time")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.78), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [0.0, 0.78]}
+[sub_resource type="Animation" id="power"]
+resource_name = "power"
+length = 0.92
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:clip_time")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.92), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [0.0, 0.92]}
+[sub_resource type="Animation" id="hurt"]
+resource_name = "hurt"
+length = 0.46
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:clip_time")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.46), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [0.0, 0.46]}
+[sub_resource type="Animation" id="low_health_loop"]
+resource_name = "low_health_loop"
+length = 2.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:clip_time")
+tracks/0/keys = {"times": PackedFloat32Array(0, 2.4), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [0.0, 2.4]}
+[sub_resource type="Animation" id="relaxed_loop"]
+resource_name = "relaxed_loop"
+length = 3.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:clip_time")
+tracks/0/keys = {"times": PackedFloat32Array(0, 3.6), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [0.0, 3.6]}
+[sub_resource type="Animation" id="die"]
+resource_name = "die"
+length = 0.72
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:clip_time")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.72), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [0.0, 0.72]}
+[sub_resource type="Animation" id="revive"]
+resource_name = "revive"
+length = 1.02
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:clip_time")
+tracks/0/keys = {"times": PackedFloat32Array(0, 1.02), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [0.0, 1.02]}
+[sub_resource type="AnimationLibrary" id="clips"]
+_data = {&"idle": SubResource("idle"), &"shot": SubResource("shot"), &"cast": SubResource("cast"), &"power": SubResource("power"), &"hurt": SubResource("hurt"), &"low_health_loop": SubResource("low_health_loop"), &"relaxed_loop": SubResource("relaxed_loop"), &"die": SubResource("die"), &"revive": SubResource("revive")}
+[node name="CameraRig" type="Node2D"]
+script = ExtResource("motion")
+[node name="Skeleton" type="Skeleton2D" parent="."]
+position = Vector2(-512, -768)
+[node name="Body" type="Polygon2D" parent="Skeleton"]
+script = ExtResource("posture")
+texture = ExtResource("body")
+[node name="Torso" type="Node2D" parent="Skeleton"]
+[node name="far_upper" type="Bone2D" parent="Skeleton/Torso"]
+position = Vector2(631, 406)
+rest = Transform2D(1, 0, 0, 1, 631, 406)
+auto_calculate_length_and_angle = false
+length = 100.0
+[node name="Art" type="Sprite2D" parent="Skeleton/Torso/far_upper"]
+position = Vector2(3, 5)
+centered = false
+texture = ExtResource("far_upper")
+[node name="far_forearm" type="Bone2D" parent="Skeleton/Torso/far_upper"]
+position = Vector2(97, 95)
+rest = Transform2D(1, 0, 0, 1, 97, 95)
+auto_calculate_length_and_angle = false
+length = 100.0
+[node name="Art" type="Sprite2D" parent="Skeleton/Torso/far_upper/far_forearm"]
+position = Vector2(-49, -124)
+centered = false
+texture = ExtResource("far_forearm")
+[node name="upper" type="Bone2D" parent="Skeleton/Torso"]
+position = Vector2(445, 397)
+rest = Transform2D(1, 0, 0, 1, 445, 397)
+auto_calculate_length_and_angle = false
+length = 100.0
+[node name="Art" type="Sprite2D" parent="Skeleton/Torso/upper"]
+position = Vector2(-40, -14)
+centered = false
+texture = ExtResource("upper")
+[node name="Cape" type="Sprite2D" parent="Skeleton/Torso/upper"]
+centered = false
+offset = Vector2(-151, -60)
+texture = ExtResource("cape")
+[node name="forearm" type="Bone2D" parent="Skeleton/Torso/upper"]
+position = Vector2(68, 77)
+rest = Transform2D(1, 0, 0, 1, 68, 77)
+auto_calculate_length_and_angle = false
+length = 100.0
+[node name="Art" type="Sprite2D" parent="Skeleton/Torso/upper/forearm"]
+position = Vector2(-35, -133)
+centered = false
+texture = ExtResource("forearm")
+[node name="grip" type="Bone2D" parent="Skeleton/Torso/upper/forearm"]
+position = Vector2(140, -118)
+rest = Transform2D(1, 0, 0, 1, 140, -118)
+auto_calculate_length_and_angle = false
+length = 100.0
+[node name="Art" type="Sprite2D" parent="Skeleton/Torso/upper/forearm/grip"]
+position = Vector2(-24, -184)
+centered = false
+texture = ExtResource("grip")
+[node name="Grounded" type="Sprite2D" parent="."]
+texture = ExtResource("recovery")
+position = Vector2(-768, -768)
+scale = Vector2(3, 3)
+visible = false
+script = ExtResource("recovery_motion")
+centered = false
+hframes = 4
+vframes = 2
+[node name="Afterimage" type="Sprite2D" parent="Grounded"]
+texture = ExtResource("recovery")
+centered = false
+hframes = 4
+vframes = 2
+show_behind_parent = true
+visible = false
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("clips")}

@@ -1,8 +1,9 @@
 [gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://src/Core/Nodes/RestSite/NRestSiteCharacter.cs" id="1"]
-[ext_resource type="Texture2D" path="res://STS2-Charlotte/images/characters/charlotte_rest_site.png" id="2"]
+[ext_resource type="PackedScene" path="res://STS2-Charlotte/scenes/characters/rest_site_portrait.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/ui/selection_reticle.tscn" id="3"]
+
 
 [node name="CharlotteRestSite" type="Node2D"]
 script = ExtResource("1")
@@ -11,7 +12,8 @@ script = ExtResource("1")
 unique_name_in_owner = true
 position = Vector2(0, -170)
 scale = Vector2(0.316, 0.316)
-texture = ExtResource("2")
+
+[node name="Portrait" parent="Visuals" instance=ExtResource("2")]
 
 [node name="ControlRoot" type="Control" parent="."]
 unique_name_in_owner = true

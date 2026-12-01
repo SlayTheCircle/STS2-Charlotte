@@ -30,6 +30,8 @@ convert "$SRC/立绘/立绘-倒下.png" "$DST/characters/charlotte_down.png"
 convert "$SRC/立绘/立绘-商店.png" "$DST/characters/charlotte_merchant.png"
 convert "$SRC/立绘/立绘-火堆.png" "$DST/characters/charlotte_rest_site.png"
 
+python3 tools/camera_rig/build.py "$SRC"
+
 # ---- 选人套图:专属透明半身母版 + 灰阶锁定版 + 背景直入 ----
 convert "$SRC/图片/选人半身图.png" -resize 264x "$DST/characters/charlotte_select.png"
 convert "$DST/characters/charlotte_select.png" -modulate 60,0,100 "$DST/characters/charlotte_select_locked.png"

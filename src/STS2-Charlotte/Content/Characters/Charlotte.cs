@@ -1,3 +1,6 @@
+using CharlotteMod.Content.Visuals.CombatAnimation;
+using STS2RitsuLib.Scaffolding.Content;
+using STS2RitsuLib.Scaffolding.Visuals.StateMachine;
 using System.Collections.Generic;
 using Godot;
 using MegaCrit.Sts2.Core.Animation;
@@ -24,8 +27,11 @@ namespace CharlotteMod.Content.Characters;
 [UnlockEpochAfterWinAs(typeof(Charlotte2Epoch))]       // 第二章·全新视角:首次通关 → 解锁 追踪调查/摄影形态/广角镜头
 [UnlockEpochAfterBossVictories(typeof(Charlotte3Epoch), 3)] // 第三章·独家爆料:累计击败 3 首领 → 解锁三遗物
 [UnlockEpochAfterAscensionOneWin(typeof(Charlotte4Epoch))] // 第四章·独家专访:进阶 1 通关 → 解锁三药水
-public sealed class Charlotte : CharacterModel
+public sealed class Charlotte : CharacterModel, IModCreatureCombatAnimationStateMachineFactory
 {
+    public ModAnimStateMachine TryCreateCombatAnimationStateMachine(Node visualsRoot)
+        => CharlotteCombatVisuals.Create(visualsRoot);
+
     // 主题色 #8CCEEA(Mirror 定稿);其余色值同相位派生,进游戏目视后微调。
     public override Color NameColor => new Color("8CCEEAFF");
 

@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://src/Core/Nodes/Combat/NCreatureVisuals.cs" id="1"]
-[ext_resource type="Texture2D" path="res://STS2-Charlotte/images/characters/charlotte_normal.png" id="2"]
+[ext_resource type="PackedScene" path="res://STS2-Charlotte/scenes/characters/camera_rig.tscn" id="2"]
 
 [node name="Charlotte" type="Node2D"]
 script = ExtResource("1")
@@ -10,7 +10,8 @@ script = ExtResource("1")
 unique_name_in_owner = true
 position = Vector2(0, -149.75)
 scale = Vector2(0.232, 0.232)
-texture = ExtResource("2")
+
+[node name="CameraRig" parent="Visuals" instance=ExtResource("2")]
 
 [node name="Bounds" type="Control" parent="."]
 unique_name_in_owner = true

@@ -2,6 +2,12 @@
 
 > 支持政策：稳定版与 Beta 均只追各自最新版，无旧版 LTS。下文旧版本与双目标内容仅记录当时的构建／验收范围，不构成持续兼容承诺；详见[版本与兼容约定](docs/dev/versioning.md)。
 
+## 2026-12-02 · v0.3.0 发行
+
+**v0.3.0** 已发布到 [GitHub Release](https://github.com/SlayTheCircle/STS2-Charlotte/releases/tag/v0.3.0)，包含正式版 0.111.1、Beta 0.114.0 和双分支工坊包及三份 SHA-256。依赖 RitsuLib 0.6.16 或更高版本。[原工坊条目](https://steamcommunity.com/sharedfiles/filedetails/?id=3812082715)的上传已获 SteamCMD 成功回执，线上展示由维护者目视验收。
+
+发行包沿用定稿 PCK。两个目标的引导探针均选择正确的内容 DLL 并发现 153 个角色模型；Beta 还从本地正式工坊 ZIP 进入实机战斗并打出「按下快门」。本次校验依据为本地包与 GitHub 上传回执，工坊 ZIP SHA-256 为 `5f20812fce53d38c4a9e3ba6ed9bd9b38d27abceef0ebbc93267e2a6de323d5f`。
+
 ## 2026-12-02 · 夏洛蒂角色动画定稿
 
 战斗角色使用独立的 RitsuLib 状态机和 Godot 骨骼。抓拍、技能与能力各有动作，重复攻击从当前手位衔接。生命降至四分之一时切换待机，死亡保持侧卧，复活衔接起身。商店的托腮动作与火堆的相机检查各自循环。动画制作、浏览器评审与遮挡检查入口见[动画工具说明](tools/camera_rig/README.md)。

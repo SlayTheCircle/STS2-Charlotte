@@ -40,5 +40,5 @@ def build(art, destination):
         for name, crop, x, y in CUTS:
             cell(name, [sheet, "-crop", crop], x, y)
         cell("down", [art / "立绘/立绘-倒下.png", "-resize", "485x243!"], 14, 265)
-        run(["montage", *cells, "-background", "none", "-tile", "4x2", "-geometry", "+0+0",
-             "-strip", destination], check=True)
+        run(["convert", "(", *cells[:4], "+append", ")", "(", *cells[4:], "+append", ")",
+             "-background", "none", "-append", "-strip", destination], check=True)

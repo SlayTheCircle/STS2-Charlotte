@@ -23,7 +23,7 @@ scripts/init-mod.sh <新ModId> <PascalName> --cn-name "<中文名>" [--name "<�
 ## 3. 私有侧
 
 1. 美术仓：创建私有仓 `SlayTheCircle/<新ModId>-art`（结构参考源工程：`卡图/`、`遗物/`、`立绘/`、`发布素材/` 等），克隆到本机后配置 `.local-dev.env` 的 `ART_SOURCE_DIR`。
-2. `local_dev/`：init 已拷入 `workshop/publish.sh`（工坊发布）与 `description.bbcode` 骨架；补 `local_dev/README.md` 私有导航。整个目录不入库。
+4. 验收通过并取得发布授权后，工坊操作统一使用[发行入口](../workshop/README.md)的预览、提交和回下载验证。
 3. 工坊封面 `cover.jpg` 放 `local_dev/workshop/`（≥512²，建议 1024² JPEG）。
 
 ## 4. 本机环境
@@ -42,8 +42,6 @@ RitsuLib 完整依赖包（含 `compat/`、`shared/`、`RitsuLib.References.prop
 1. CHANGELOG 整理 Unreleased → `## [x.y.z]` 段（**段缺失或为空会中止 Release 构建**）；清单 version 同步。
 2. 提交、打 tag `vx.y.z`、推送 → Release 工作流产出候选 ZIP 并建**草稿** Release。
 3. 下载草稿工件覆盖安装到游戏 `mods/`（**先关游戏；备份移出 mods/，游戏递归扫描会加载备份目录**）试玩验收。
-4. 验收通过：GitHub 草稿转正；工坊 `local_dev/workshop/publish.sh <Steam账号> <tag>` 首发（自动捕获物品 ID 回填 `publishedfileid.txt`，之后的更新走同 ID）。
-5. Steam 登录：首次需密码 + 手机令牌五位码（`--code` 模式静默读入）；成功一次后凭据缓存免密。VDF 描述不解析 `\n` 转义——描述单源 `description.bbcode` 用真实换行。
 
 ## 6. 模板回流
 

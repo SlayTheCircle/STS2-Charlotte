@@ -57,3 +57,5 @@
 # Loader 边界验证工程的构建产物。
 /tests/LoaderProbe/bin/
 /tests/LoaderProbe/obj/
+
+/scripts/release/__pycache__/

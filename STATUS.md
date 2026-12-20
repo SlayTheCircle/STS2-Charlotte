@@ -2,6 +2,12 @@
 
 > 支持政策：稳定版与 Beta 均只追各自最新版，无旧版 LTS。下文旧版本与双目标内容仅记录当时的构建／验收范围，不构成持续兼容承诺；详见[版本与兼容约定](docs/dev/versioning.md)。
 
+## 2026-12-20 · v0.3.1 兼容候选（Beta 0.115.0 / RitsuLib 0.6.24）
+
+Beta 目标已切换至 **0.115.0**（沿用 RitsuLib compat `0.114.0` ABI 基线），保留 Stable **0.111.1**（compat `0.111.0`）；清单版本升至 **0.3.1**，最低依赖升至 **RitsuLib 0.6.24**。可选 Random Foreseer 适配在 `MOD_GAME_0115_0` 下更新为 0.20.x（`CombatActionPredictionProjection` 及三参 `Predict`）。`CombatProbe` 夹具补齐 `Player.Deck` 以适配 0.115.0 的 `CardModel.Pile`。
+
+已完成：`doctor.sh`、`check.sh --source-only`、双目标 `--dll-only`（均为 31 既有警告 / 0 错误）、Loader（0 警告 / 0 错误）、双目标 `LoaderProbe`（均发现 153 个模型，完成对照组与 0.6.23 依赖拒绝校验）以及双目标 `CombatProbe` 全部通过。未执行 PCK 导出、实机验收、部署、提交或发布。
+
 ## 2026-12-02 · v0.3.0 发行
 
 **v0.3.0** 已发布到 [GitHub Release](https://github.com/SlayTheCircle/STS2-Charlotte/releases/tag/v0.3.0)，包含正式版 0.111.1、Beta 0.114.0 和双分支工坊包及三份 SHA-256。依赖 RitsuLib 0.6.16 或更高版本。[原工坊条目](https://steamcommunity.com/sharedfiles/filedetails/?id=3812082715)的上传已获 SteamCMD 成功回执，线上展示由维护者目视验收。

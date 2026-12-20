@@ -4,6 +4,21 @@
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-20
+
+### 兼容 / Compatibility
+
+- 测试版游戏目标更新为 0.115.0（沿用 RitsuLib compat 0.114.0 ABI 基线），保留正式版 0.111.1；最低依赖升级为 RitsuLib 0.6.24。
+- Updates the beta game target to 0.115.0 (using the RitsuLib compat 0.114.0 ABI baseline) while keeping stable 0.111.1. Raises the minimum RitsuLib dependency to 0.6.24.
+- 测试版可选 Random Foreseer 适配更新为 0.20.x（`CombatActionPredictionProjection` 及新版 `Predict` 签名），正式版保持 0.13.21 起的 0.13.x。
+- Updates the optional beta Random Foreseer integration to the 0.20.x series (`CombatActionPredictionProjection` and the updated `Predict` signature) while keeping 0.13.x starting at 0.13.21 on stable.
+
+### 工坊摘要 / Workshop summary
+
+测试版目标更新至游戏 0.115.0（保留正式版 0.111.1），最低依赖 RitsuLib 0.6.24，并适配测试版 Random Foreseer 0.20.x。
+
+Updates the beta target to game 0.115.0 (keeping stable 0.111.1), requires RitsuLib 0.6.24 or newer, and adapts the optional beta Random Foreseer integration for 0.20.x.
+
 ## [0.3.0] - 2026-12-02
 
 ### 角色动画 / Character animations
